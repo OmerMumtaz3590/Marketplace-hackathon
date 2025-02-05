@@ -57,7 +57,7 @@ export default function Navbar() {
           <Link href={"./Contact"}>Contact  </Link>    
         </ul>
         <h1 className="text-xs sm:text-sm md:text-base text-black">
-          Contact: +92 304 0024253
+          Contact: +92 333 3394808
         </h1>
       </div>
     </div>

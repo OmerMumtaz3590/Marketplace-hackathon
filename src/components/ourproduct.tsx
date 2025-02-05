@@ -1,23 +1,38 @@
+"use client"
+
 import Image from 'next/image';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaCartShopping } from "react-icons/fa6";
+import { Products } from '../../types/products';
+import { client } from '@/sanity/lib/client';
+import { allProducts, four } from '@/sanity/lib/queries';
+import { productSchema } from '@/sanity/schemaTypes/products';
+import { urlFor } from '@/sanity/lib/image';
 
-export default function OurProduct() {
-  const FeatureImage = [
-    '/featuredata/Sofa1.png',
-    '/featuredata/Sofa2.png',
-    '/featuredata/Sofa3.png',
-    '/featuredata/Sofa4.png',
-    '/featuredata/Sofa5.png',
-    '/featuredata/Sofa6.png',
-    '/featuredata/Sofa7.png',
-    '/featuredata/Sofa8.png',
-  ];
-
+// export default function OurProduct() {
+  // const FeatureImage = [
+  //   '/featuredata/Sofa1.png',
+  //   '/featuredata/Sofa2.png',
+  //   '/featuredata/Sofa3.png',
+  //   '/featuredata/Sofa4.png',
+  //   '/featuredata/Sofa5.png',
+  //   '/featuredata/Sofa6.png',
+  //   '/featuredata/Sofa7.png',
+  //   '/featuredata/Sofa8.png',
+  // ];
+const OurProduct = ()=> {
+  const [products, setProducts] = useState<Products[]>([])
+  useEffect(() => {
+    async function fetchproduct() {
+      const fetchedProduct : Products[]= await client.fetch(allProducts)
+      setProducts(fetchedProduct)
+    }
+    fetchproduct()
+  },
+  [])
   return (
     <div className="px-4 sm:px-8 md:px-52 py-8 mt-28" >
-
-      <div>
+{/* <div>
         <h1 className="text-2xl  md:text-3xl font-bold mb-4 pl-4 text-center">Our Product</h1>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
           {FeatureImage.map((val, i) => (
@@ -43,7 +58,27 @@ export default function OurProduct() {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
+      {products.map((products)=> (
+        <div key={products._id}>
+          {products.title}
+          {products.image && (
+            <Image
+              src={urlFor(products.image).url()}
+                alt = "image"
+                width = {200}
+                height = {200}
+                />
+          )}
+          {products.price}
+        </div>
+      )
+
+      )}
+     
+
+      
     </div>
   );
 }
+export default OurProduct;
